@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Engine v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden"
+  >
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+      <div
+        class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-indigo-200/40 rounded-full blur-[120px] animate-blob"
+      ></div>
+      <div
+        class="absolute top-[20%] -right-[10%] w-[40%] h-[40%] bg-rose-100/40 rounded-full blur-[100px] animate-blob animation-delay-2000"
+      ></div>
+      <div
+        class="absolute -bottom-[10%] left-[20%] w-[35%] h-[35%] bg-emerald-100/30 rounded-full blur-[80px] animate-blob animation-delay-4000"
+      ></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-4 md:p-6 mb-10">
+      <header
+        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 md:mb-10"
+      >
+        <div>
+          <h1
+            class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-violet-400 bg-clip-text text-transparent tracking-tight"
+          >
+            ExpenseEngine
+          </h1>
+          <p class="text-slate-500 text-sm font-medium">Finance Tracker</p>
+        </div>
+        <button
+          id="addBtn"
+          aria-label="Add new transaction"
+          class="w-full sm:w-auto bg-indigo-600 text-white px-8 py-3.5 rounded-2xl shadow-lg shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-0.5 transition-all active:scale-95 font-semibold text-center"
+        >
+          + Add Transaction
+        </button>
+      </header>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8 md:mb-10"
+      >
+        <div
+          class="lg:col-span-1 bg-gradient-to-br from-indigo-600 to-violet-700 p-5 rounded-3xl shadow-xl shadow-indigo-200 hover:-translate-y-1 transition-all group relative overflow-hidden"
+        >
+          <div
+            class="absolute right-[-10%] top-[-10%] w-24 h-24 bg-white/10 rounded-full blur-2xl"
+          ></div>
+          <p
+            class="text-indigo-100 text-[10px] uppercase font-bold tracking-wider mb-1"
+          >
+            Balance
+          </p>
+          <h2 id="netBalance" class="text-2xl font-black text-white">₹0</h2>
+        </div>
+
+        <div
+          class="bg-white/70 backdrop-blur-lg p-5 rounded-3xl shadow-xl shadow-slate-200/50 border border-white/50 hover:-translate-y-1 transition-all group"
+        >
+          <p
+            class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1 group-hover:text-indigo-500"
+          >
+            Income
+          </p>
+          <h2 id="totalInc" class="text-2xl font-black text-indigo-600">₹0</h2>
+        </div>
+
+        <div
+          class="bg-white/70 backdrop-blur-lg p-5 rounded-3xl shadow-xl shadow-slate-200/50 border border-white/50 hover:-translate-y-1 transition-all group"
+        >
+          <p
+            class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1 group-hover:text-slate-600"
+          >
+            Expenses
+          </p>
+          <h2 id="totalSpent" class="text-2xl font-black text-slate-800">₹0</h2>
+        </div>
+
+        <div
+          class="bg-white/70 backdrop-blur-lg p-5 rounded-3xl shadow-xl shadow-slate-200/50 border border-white/50 hover:-translate-y-1 transition-all group"
+        >
+          <p
+            class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1 group-hover:text-rose-500"
+          >
+            Medicines
+          </p>
+          <h2 id="totalMed" class="text-2xl font-black text-rose-500">₹0</h2>
+        </div>
+
+        <div
+          class="bg-white/70 backdrop-blur-lg p-5 rounded-3xl shadow-xl shadow-slate-200/50 border border-white/50 hover:-translate-y-1 transition-all group"
+        >
+          <p
+            class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1 group-hover:text-emerald-500"
+          >
+            Investments
+          </p>
+          <h2 id="totalInv" class="text-2xl font-black text-emerald-500">₹0</h2>
+        </div>
+      </div>
+
+      <div
+        class="bg-white/80 backdrop-blur-md rounded-[1.5rem] md:rounded-[2rem] shadow-xl shadow-slate-200/40 border border-white/40 overflow-hidden"
+      >
+        <div
+          class="p-5 md:p-6 border-b border-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+        >
+          <h3
+            class="font-bold text-lg md:text-xl text-slate-800 whitespace-nowrap"
+          >
+            History
+          </h3>
+
+          <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+            <div class="relative w-full sm:w-64">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+                class="w-full bg-slate-100/50 border-none text-xs md:text-sm font-medium rounded-xl pl-10 pr-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+              <span
+                class="absolute left-3 top-2.5 opacity-30 pointer-events-none"
+                >🔍</span
+              >
+            </div>
+
+            <select
+              id="tabSelector"
+              title="Select data category"
+              class="bg-slate-100/50 border-none text-xs md:text-sm font-semibold rounded-xl px-3 md:px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none cursor-pointer"
+            >
+              <option value="Income">Income</option>
+              <option value="Expenses" selected>Expenses</option>
+              <option value="Medicines">Medicines</option>
+              <option value="Investments">Investments</option>
+            </select>
+
+            <button
+              id="exportBtn"
+              class="bg-slate-100/50 hover:bg-slate-200/50 text-slate-600 p-2 md:px-4 rounded-xl transition-all flex items-center justify-center gap-2 border border-transparent active:scale-95"
+            >
+              <span class="text-sm">📥</span>
+              <span
+                class="hidden md:inline text-xs font-bold uppercase tracking-wider"
+                >Export</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="text-slate-400 text-[10px] md:text-xs uppercase tracking-widest border-b border-slate-50 bg-slate-50/50"
+              >
+                <th class="px-4 md:px-6 py-4 font-semibold">Date</th>
+                <th class="px-4 md:px-6 py-4 font-semibold">Category</th>
+                <th class="px-4 md:px-6 py-4 font-semibold">Note</th>
+                <th class="px-4 md:px-6 py-4 font-semibold text-right">
+                  Amount
+                </th>
+                <th class="px-4 md:px-6 py-4 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody
+              id="tableBody"
+              class="divide-y divide-slate-50/50 text-sm"
+            ></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="modal"
+      class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-white/95 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-10 w-full max-w-md shadow-2xl border border-white/20 max-h-[90vh] overflow-y-auto"
+      >
+        <h2 class="text-2xl font-black mb-6 text-slate-800">New Entry</h2>
+        <form id="expenseForm" class="space-y-4">
+          <div class="space-y-1">
+            <label
+              for="date"
+              class="text-[10px] font-bold text-slate-400 uppercase ml-2"
+              >Date</label
+            >
+            <input
+              type="date"
+              id="date"
+              required
+              class="w-full p-4 bg-slate-100/50 rounded-2xl border-none focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              id="dynamicLabel"
+              for="itemName"
+              class="text-[10px] font-bold text-slate-400 uppercase ml-2"
+              >Category</label
+            >
+            <div id="itemNameContainer">
+              <input
+                type="text"
+                id="itemName"
+                placeholder="e.g. Food"
+                required
+                class="w-full p-4 bg-slate-100/50 rounded-2xl border-none focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+            </div>
+          </div>
+
+          <div id="quantityWrapper" class="space-y-1 hidden">
+            <label
+              for="quantity"
+              class="text-[10px] font-bold text-slate-400 uppercase ml-2"
+              >Quantity/Frequency</label
+            >
+            <input
+              type="text"
+              id="quantity"
+              placeholder="e.g. 2 units or Monthly"
+              class="w-full p-4 bg-slate-100/50 rounded-2xl border-none focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              id="amountLabel"
+              for="amount"
+              class="text-[10px] font-bold text-slate-400 uppercase ml-2"
+              >Amount (₹)</label
+            >
+            <input
+              type="number"
+              id="amount"
+              placeholder="0.00"
+              required
+              min="1"
+              step="any"
+              class="w-full p-4 bg-slate-100/50 rounded-2xl border-none focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              for="note"
+              class="text-[10px] font-bold text-slate-400 uppercase ml-2"
+              >Notes</label
+            >
+            <input
+              type="text"
+              id="note"
+              placeholder="Notes (Optional)"
+              class="w-full p-4 bg-slate-100/50 rounded-2xl border-none focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-6">
+            <button
+              type="button"
+              id="closeBtn"
+              class="order-2 sm:order-1 flex-1 py-4 text-slate-400 font-bold hover:text-slate-600 transition"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="order-1 sm:order-2 bg-indigo-600 text-white flex-1 py-4 rounded-2xl font-bold shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all"
+            >
+              Save Entry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="toastContainer"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-3 w-full max-w-xs px-4"
+    ></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

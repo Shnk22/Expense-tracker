@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Floating Animation Keyframes */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* 2. Animation Utility Classes */
+.animate-blob {
+  animation: blob 10s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* 3. Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+input:focus {
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+/* responsive */
+/* Mobile Responsiveness */
+/* Mobile-First History Cards */
+@media (max-width: 640px) {
+  /* Hide the desktop header */
+  thead {
+    display: none;
+  }
+
+  /* Remove table behavior */
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Each row becomes a card */
+  #tableBody tr {
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 16px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  /* Position cells inside the card */
+  #tableBody td {
+    padding: 2px 0 !important;
+    border: none !important;
+    text-align: left !important;
+  }
+
+  /* Date Style */
+  #tableBody td:nth-child(1) {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8; /* slate-400 */
+  }
+
+  /* Category Pill Style */
+  #tableBody td:nth-child(2) {
+    margin-top: 4px;
+  }
+
+  /* Note Style */
+  #tableBody td:nth-child(3) {
+    font-size: 13px;
+    color: #64748b; /* slate-500 */
+    margin-top: 8px;
+    padding-right: 80px !important; /* Make room for amount */
+  }
+
+  /* Amount Style - Float it to the right */
+  #tableBody td:nth-child(4) {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 18px;
+    width: auto;
+  }
+
+  /* Delete Button - Position bottom right */
+  #tableBody td:nth-child(5) {
+    position: absolute;
+    bottom: 12px;
+    right: 8px;
+    width: auto;
+  }
+}
